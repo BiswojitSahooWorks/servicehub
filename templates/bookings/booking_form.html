@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer-pages.css' %}">
+<section class="sh-account"><div class="sh-wrap"><span class="sh-kicker">SERVICES / BOOKING</span><h1>Arrange your service.</h1><p>Demo booking only. No real payment or service dispatch.</p><div class="sh-grid"><article class="sh-card"><h2>Booking details</h2><form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="sh-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}<button class="sh-button" type="submit">Continue to test payment →</button></form></article><aside class="sh-card"><span class="sh-kicker">BEFORE YOU BOOK</span><h2>A little preparation.</h2><p>Choose a date and time at least one hour from now. Enter your complete address and a reachable phone number.</p><a href="/services/">Back to services</a></aside></div></div></section>
+{% endblock %}

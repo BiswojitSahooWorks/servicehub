@@ -1,0 +1,552 @@
+{% extends 'admin_panel/layout.html' %}
+
+{% block admin_content %}
+
+<div class="reviews-page">
+
+    <div class="container pt-0 pb-5">
+
+        <div class="reviews-header mb-5">
+
+            <div>
+
+                <h2 class="page-title">
+                    <span class="review-star">&#9733;</span> Provider Reviews
+                </h2>
+
+                <p class="page-subtitle">
+                    Customer feedback for
+                    <span class="provider-name">
+                        {{ provider.user.username }}
+                    </span>
+                </p>
+
+            </div>
+
+            <a href="{% url 'manage_providers' %}" class="back-btn">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back
+
+            </a>
+
+        </div>
+
+        <div class="provider-card mb-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <h3 class="fw-bold ">
+                        {{ provider.user.username }}
+                    </h3>
+
+                    <p class="">
+                        {{ provider.user.email }}
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+
+                        {% for service in provider.services.all %}
+
+                        <span class="service-badge">
+                            {{ service.name }}
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                    <div class="rating-circle">
+                        <span class="review-star">&#9733;</span> {{ provider.rating|default:"0" }}
+                    </div>
+
+                    <small class="">
+                        Average Rating
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for booking in reviews %}
+
+            <div class="col-lg-6">
+
+                <div class="review-card">
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+
+                        <div>
+
+                            <h5 class="fw-bold  mb-1">
+                                {{ booking.user.username }}
+                            </h5>
+
+                            <small class="">
+                                {{ booking.created_at|date:"d M Y" }}
+                            </small>
+
+                        </div>
+
+                        <span class="rating-badge">
+                            <span class="review-star">&#9733;</span> {{ booking.rating }}/5
+                        </span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <span class="service-tag">
+                            {{ booking.service.name }}
+                        </span>
+
+                    </div>
+
+                    <div class="review-box">
+
+                        {% if booking.review %}
+
+                            <p class="mb-0">
+                                "{{ booking.review }}"
+                            </p>
+
+                        {% else %}
+
+                            <span class="">
+                                No review message
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-card">
+
+                    <h4 class="fw-bold">
+                        No Reviews Yet
+                    </h4>
+
+                    <p class="mb-0">
+                        This provider has not received any ratings.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+.reviews-page{
+
+    min-height:100vh;
+
+    padding-top:15px;
+
+    padding-bottom:50px;
+
+    background:
+    radial-gradient(circle at top left, rgba(0,255,255,.15), transparent 30%),
+    radial-gradient(circle at top right, rgba(255,0,255,.15), transparent 30%),
+    linear-gradient(
+        135deg,
+        #f3f0e7 0%,
+        #f8f5ef 40%,
+        #f8f5ef 100%
+    );
+
+}
+
+/* HEADER */
+
+.reviews-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-bottom:35px;
+
+}
+
+.page-title{
+
+    color:#292824;
+
+    font-weight:800;
+
+    font-size:3rem;
+
+    margin-bottom:8px;
+
+}
+
+.page-subtitle{
+
+    color:#6d665b;
+
+    font-size:1.1rem;
+
+}
+
+.provider-name{
+
+    color:#a65f40;
+
+    font-weight:700;
+
+}
+
+.back-btn{
+
+    text-decoration:none;
+
+    color:#292824;
+
+    padding:14px 28px;
+
+    border-radius:18px;
+
+    font-weight:600;
+
+    background:
+    linear-gradient(
+        135deg,
+        #a65f40,
+        #a65f40,
+        #a65f40
+    );
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    color:#292824;
+
+    transform:translateY(-3px);
+
+}
+
+/* PROVIDER CARD */
+
+.provider-card{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(15,23,42,.95),
+        rgba(30,41,59,.95)
+    );
+
+    border:1px solid rgba(41,40,36,.08);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow: 0 2px 12px rgba(41,40,36,.06);
+
+}
+
+.service-badge{
+
+    background:
+    linear-gradient(
+        135deg,
+        #a65f40,
+        #a65f40
+    );
+
+    color:#292824;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+}
+
+.rating-circle{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:180px;
+
+    height:90px;
+
+    border-radius:24px;
+
+    color:#292824;
+
+    font-size:2.2rem;
+
+    font-weight:800;
+
+    background:
+    linear-gradient(
+        135deg,
+        #a65f40,
+        #a65f40
+    );
+
+    box-shadow: 0 2px 12px rgba(41,40,36,.06);
+
+}
+
+/* REVIEW CARD */
+
+.review-card{
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(15,23,42,.95),
+        rgba(30,41,59,.95)
+    );
+
+    border:1px solid rgba(41,40,36,.08);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    transition:.3s;
+
+}
+
+.review-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow: 0 2px 12px rgba(41,40,36,.06);
+
+}
+
+.rating-badge{
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffd700,
+        #ff8c00
+    );
+
+    color:#000;
+
+    padding:8px 16px;
+
+    border-radius:50px;
+
+    font-weight:700;
+
+}
+
+.service-tag{
+
+    background:
+    rgba(0,245,255,.12);
+
+    color:#a65f40;
+
+    padding:8px 15px;
+
+    border-radius:30px;
+
+    font-size:.9rem;
+
+}
+
+.review-box{
+
+    background:
+    rgba(41,40,36,.04);
+
+    border:1px solid rgba(41,40,36,.06);
+
+    border-radius:15px;
+
+    padding:20px;
+
+    color:#292824;
+
+    line-height:1.8;
+
+}
+
+/* EMPTY CARD */
+
+.empty-card{
+
+    text-align:center;
+
+    padding:70px 20px;
+
+    border-radius:30px;
+
+    color:#292824;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(15,23,42,.95),
+        rgba(30,41,59,.95)
+    );
+
+    border:1px solid rgba(41,40,36,.08);
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .page-title{
+
+        font-size:2rem;
+
+    }
+
+    .reviews-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .provider-card{
+
+        padding:25px;
+
+    }
+
+    .rating-circle{
+
+        width:100%;
+
+        min-width:100%;
+
+        margin-top:20px;
+
+        font-size:1.6rem;
+
+    }
+
+    .review-card{
+
+        padding:20px;
+
+    }
+
+    .back-btn{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+}
+
+</style>
+
+<style>{% include "admin_panel/theme_overrides.html" %}</style>
+
+<style>
+.reviews-page {
+    background: #F8F5EF !important;
+    color: #292824 !important;
+}
+
+.reviews-page .provider-card,
+.reviews-page .review-card,
+.reviews-page .empty-card {
+    background: #EAE2D6 !important;
+    color: #292824 !important;
+    border: 1px solid #EAE2D6 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.reviews-page h2,
+.reviews-page h3,
+.reviews-page h4,
+.reviews-page h5,
+.reviews-page p,
+.reviews-page small {
+    color: #292824 !important;
+}
+
+.reviews-page .provider-name,
+.reviews-page .review-star {
+    color: #B76E50 !important;
+}
+
+.reviews-page .back-btn,
+.reviews-page .service-badge,
+.reviews-page .rating-badge,
+.reviews-page .rating-circle {
+    background: #B76E50 !important;
+    color: #292824 !important;
+    box-shadow: none !important;
+}
+
+.reviews-page .rating-circle .review-star,
+.reviews-page .rating-badge .review-star {
+    color: #292824 !important;
+}
+
+.reviews-page .service-tag,
+.reviews-page .review-box {
+    background: #F8F5EF !important;
+    color: #292824 !important;
+    border-color: #EAE2D6 !important;
+}
+</style>
+
+{% endblock %}

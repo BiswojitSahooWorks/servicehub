@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer-pages.css' %}">
+<section class="sh-account"><div class="sh-wrap"><span class="sh-kicker">YOUR ACCOUNT</span><h1>My profile.</h1><div class="sh-grid"><article class="sh-card">{% if user.profile_image %}<img class="sh-avatar" src="{{ user.profile_image.url }}" alt="Profile photo">{% endif %}<h2>{{ user.first_name|default:user.username }}</h2><dl><dt>Email</dt><dd>{{ user.email }}</dd><dt>Phone</dt><dd>{{ user.phone }}</dd><dt>Account type</dt><dd>{{ user.role|title }}</dd></dl></article><article class="sh-card"><h2>Edit profile</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}<div class="sh-field"><label for="first_name">Full name</label><input id="first_name" name="first_name" value="{{ user.first_name }}" required></div><div class="sh-field"><label for="phone">Phone number</label><input id="phone" name="phone" value="{{ user.phone }}" required></div><div class="sh-field"><label for="profile_image">Profile photo</label><input type="file" id="profile_image" name="profile_image" accept="image/*"></div><button class="sh-button" type="submit">Save changes</button></form></article></div></div></section>
+{% endblock %}

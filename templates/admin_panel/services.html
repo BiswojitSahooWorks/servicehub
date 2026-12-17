@@ -1,0 +1,652 @@
+{% extends 'admin_panel/layout.html' %}
+
+{% block admin_content %}
+
+<!-- BOOTSTRAP ICONS -->
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+>
+
+<style>
+
+    body{
+        background:
+        linear-gradient(
+            135deg,
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
+        );
+        min-height:100vh;
+        color:#292824;
+        overflow-x:hidden;
+    }
+
+    .admin-wrapper{
+        min-height:100vh;
+    }
+
+    .glass-card{
+        background:rgba(41,40,36,0.05);
+        border:1px solid rgba(41,40,36,0.08);
+        backdrop-filter:blur(18px);
+        -webkit-backdrop-filter:blur(18px);
+        border-radius:28px;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
+    }
+
+    .text-muted{
+        color:rgba(41,40,36,0.65) !important;
+    }
+
+    h1,h2,h3,h4,h5,h6{
+        color:#292824;
+    }
+
+    .custom-btn{
+        background:rgba(41,40,36,0.06);
+        border:1px solid rgba(41,40,36,0.08);
+        color:#292824;
+        border-radius:50px;
+        padding:12px 24px;
+        text-decoration:none;
+        transition:0.3s ease;
+        font-weight:600;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .custom-btn:hover{
+        background:
+        linear-gradient(
+            135deg,
+            #a65f40,
+            #a65f40
+        );
+        color:#292824;
+        transform:translateY(-2px);
+    }
+
+    .add-btn{
+        background:
+        linear-gradient(
+            135deg,
+            #a65f40,
+            #a65f40
+        );
+        border:none;
+    }
+
+    .stat-card{
+        background:rgba(41,40,36,0.05);
+        border:1px solid rgba(41,40,36,0.08);
+        border-radius:28px;
+        padding:28px;
+        height:100%;
+        transition:0.3s ease;
+        backdrop-filter:blur(14px);
+    }
+
+    .stat-card:hover{
+        transform:translateY(-4px);
+    }
+
+    .icon-box{
+        width:72px;
+        height:72px;
+        border-radius:22px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:1.8rem;
+        color:#292824;
+    }
+
+    .bg-blue{
+        background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #2563eb
+        );
+    }
+
+    .bg-green{
+        background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+    }
+
+    .bg-yellow{
+        background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #d97706
+        );
+    }
+
+.table-card{
+    background:rgba(41,40,36,0.05);
+    border:1px solid rgba(41,40,36,0.08);
+    border-radius:28px;
+    overflow:hidden;
+    backdrop-filter:blur(16px);
+}
+
+/* TABLE */
+.custom-table{
+    width:100%;
+    margin-bottom:0;
+    border-collapse:collapse !important;
+    background:transparent !important;
+    --bs-table-bg: transparent !important;
+    --bs-table-striped-bg: transparent !important;
+    --bs-table-hover-bg: rgba(41,40,36,0.04) !important;
+    --bs-table-color: #292824 !important;
+    color:#292824 !important;
+}
+
+/* TABLE HEAD */
+.custom-table thead{
+    background:
+    linear-gradient(
+        135deg,
+        rgba(124,58,237,0.35),
+        rgba(6,182,212,0.20)
+    ) !important;
+}
+
+.custom-table thead tr{
+    background:transparent !important;
+}
+
+.custom-table thead th{
+    background:transparent !important;
+    color:#292824 !important;
+    border:none !important;
+    padding:22px 18px !important;
+    font-size:0.95rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.7px;
+    white-space:nowrap;
+}
+
+/* TABLE BODY */
+.custom-table tbody{
+    background:transparent !important;
+}
+
+.custom-table tbody tr{
+    background:transparent !important;
+    transition:0.3s ease;
+}
+
+.custom-table tbody tr:hover{
+    background:rgba(41,40,36,0.04) !important;
+}
+
+.custom-table tbody td{
+    background:transparent !important;
+    border-color:rgba(41,40,36,0.06) !important;
+    padding:20px 18px;
+    vertical-align:middle;
+    color:rgba(41,40,36,0.88) !important;
+}
+
+/* REMOVE BOOTSTRAP WHITE */
+.table{
+    --bs-table-bg: transparent !important;
+    --bs-table-accent-bg: transparent !important;
+    --bs-table-striped-bg: transparent !important;
+    --bs-table-active-bg: transparent !important;
+    --bs-table-hover-bg: rgba(41,40,36,0.04) !important;
+    --bs-table-color: #292824 !important;
+}
+
+    .badge{
+        padding:10px 18px;
+        border-radius:50px;
+        font-weight:600;
+        font-size:0.82rem;
+    }
+
+    .action-btn{
+        border:none;
+        border-radius:50px;
+        padding:10px 18px;
+        color:#292824;
+        font-size:0.88rem;
+        font-weight:600;
+        text-decoration:none;
+        transition:0.3s ease;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .action-btn:hover{
+        transform:translateY(-2px);
+        color:#292824;
+    }
+
+    .edit-btn{
+        background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #2563eb
+        );
+    }
+
+    .delete-btn{
+        background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #b91c1c
+        );
+    }
+
+    .modal-content{
+        background:#f8f5ef;
+        border:1px solid rgba(41,40,36,0.08);
+        color:#292824;
+    }
+
+    .modal-header{
+        border-bottom:1px solid rgba(41,40,36,0.08);
+    }
+
+    .form-control{
+        background:rgba(41,40,36,0.05) !important;
+        border:1px solid rgba(41,40,36,0.08) !important;
+        color:#292824 !important;
+        padding:12px 16px;
+    }
+
+    .form-control:focus{
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
+        border-color:#a65f40 !important;
+    }
+
+    .empty-box{
+        padding:70px 20px;
+    }
+
+.form-select { background:#f8f5ef; color:#292824; border-color:#475569; }
+    .form-select option { background:#f8f5ef; color:#292824; }
+</style>
+
+<div class="container-fluid py-4 px-lg-4 px-3 admin-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                Service Management
+            </h1>
+
+            <p class="text-muted mb-0">
+                Manage all platform services professionally
+            </p>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="{% if request.GET.from == 'categories' %}{% url 'manage_categories' %}{% else %}{% url 'admin_dashboard' %}{% endif %}"
+   class="custom-btn">
+    <i class="bi bi-arrow-left me-2"></i>
+    Back
+</a>
+
+            <a
+                href="{% url 'add_service' %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}"
+                class="custom-btn add-btn"
+            >
+                <i class="bi bi-plus-circle-fill me-2"></i>
+                Add Service
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+                            Total Services
+                        </small>
+
+                        <h2 class="fw-bold mt-2">
+                            {{ total_services }}
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-blue">
+                        <i class="bi bi-grid-fill"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+                            Active Services
+                        </small>
+
+                        <h2 class="fw-bold mt-2 text-success">
+                            {{ active_services }}
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-green">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-4 col-md-12">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+                            Total Providers
+                        </small>
+
+                        <h2 class="fw-bold mt-2 text-warning">
+                            {{ total_providers }}
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-yellow">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <form method="get" class="glass-card p-3 mb-4 row g-2 mx-0">
+        {% if request.GET.from == 'categories' %}
+        <input type="hidden" name="from" value="categories">
+        {% endif %}
+        <div class="col-md-4"><label for="search">Search</label><input id="search" class="form-control" name="q" value="{{ query }}" placeholder="Search services"></div>
+        <div class="col-md-3"><label for="category-filter">Category</label><select id="category-filter" class="form-select" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+        <div class="col-md-3"><label for="status-filter">Status</label><select id="status-filter" class="form-select" name="status"><option value="">All statuses</option><option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option></select></div>
+<div class="col-md-2 d-flex align-items-end gap-2">
+
+    <button type="submit" class="custom-btn add-btn">
+        Filter
+    </button>
+
+    <a class="custom-btn"
+       href="{% url 'manage_services' %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}">
+        Reset
+    </a>
+
+</div>
+</form>
+    <!-- TABLE -->
+    <div class="table-card">
+
+        <div class="table-responsive">
+
+            <table class="table custom-table align-middle text-center">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+                        <th>Service Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                        <th>Providers</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for service in services %}
+
+                    <tr>
+
+                        <td class="fw-semibold text-white">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            <div class="fw-semibold text-white">
+                                {{ service.name }}
+                            </div>
+                        </td>
+
+                        <td>{{ service.category.name }}</td>
+                        <td>₹{{ service.price|floatformat:2 }}</td>
+                        <td>{% if service.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}</td>
+                        <td>
+                            <small class="text-light">
+                                {{ service.description|truncatewords:12|default:"No description" }}
+                            </small>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                {{ service.provider_count }} Providers
+                            </span>
+                        </td>
+
+                        <td class="text-light">
+                            {{ service.created_at|date:"M d, Y"|default:"-" }}
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                <button
+                                    class="action-btn edit-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#editModal{{ service.id }}"
+                                >
+                                    <i class="bi bi-pencil-square me-1"></i>
+                                    Edit
+                                </button>
+
+                                <form method="post" action="{% url 'delete_service' service.id %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}" onsubmit="return confirm('Delete this unused service?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="action-btn delete-btn"><i class="bi bi-trash-fill me-1"></i>Delete</button>
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr><td colspan="9" class="empty-box">No services found.</td></tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODALS OUTSIDE TABLE -->
+{% for service in services %}
+
+<div
+    class="modal fade"
+    id="editModal{{ service.id }}"
+    tabindex="-1"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title fw-bold">
+                    Edit Service
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <form
+                    method="POST"
+                    action="{% url 'edit_service' service.id %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+                    <div class="mb-4"><label class="form-label" for="category-{{ service.pk }}">Category</label><select id="category-{{ service.pk }}" name="category" class="form-select" required>{% for category in categories %}<option value="{{ category.pk }}" {% if category.pk == service.category_id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+                    <div class="mb-4"><label class="form-label" for="price-{{ service.pk }}">Price (₹)</label><input id="price-{{ service.pk }}" type="number" name="price" min="0.01" step="0.01" value="{{ service.price|floatformat:'2u' }}" class="form-control" required></div>
+                    <div class="form-check mb-4"><input id="active-{{ service.pk }}" type="checkbox" name="is_active" class="form-check-input" {% if service.is_active %}checked{% endif %}><label for="active-{{ service.pk }}" class="form-check-label">Active service</label></div>
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Service Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control rounded-3"
+                            value="{{ service.name }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            rows="4"
+                            class="form-control rounded-3"
+                        >{{ service.description|default_if_none:"" }}</textarea>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Service Image
+                        </label>
+
+                        <input
+                            type="file"
+                            name="image"
+                            class="form-control rounded-3"
+                        >
+
+                    </div>
+
+                    {% if service.image %}
+
+                    <div class="text-center mb-4">
+
+                        <img
+                            src="{{ service.image.url }}"
+                            class="img-fluid rounded-4 shadow-sm"
+                            style="max-height:200px;"
+                        >
+
+                    </div>
+
+                    {% endif %}
+
+                    <button
+                        type="submit"
+                        class="custom-btn add-btn w-100 py-3 border-0"
+                    >
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+
+                        Update Service
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

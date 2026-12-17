@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer-pages.css' %}">
+<section class="sh-account"><div class="sh-wrap"><header class="sh-heading"><div><span class="sh-kicker">YOUR ACCOUNT / BOOKINGS</span><h1>Welcome, {{ user.first_name|default:user.username }}.</h1><p>Manage your home services in one place.</p></div><a class="sh-button" href="/services/">Explore services →</a></header><nav class="sh-tabs"><a href="/users/dashboard/" aria-current="page">My bookings</a><a href="/users/profile/">My profile</a></nav><div class="sh-summary"><span>Total bookings</span><strong>{{ bookings|length }}</strong></div><h2>Booking history</h2><div class="sh-grid">{% for booking in bookings %}<article class="sh-card"><div class="sh-heading"><div><span class="sh-kicker">BOOKING #{{ booking.id }}</span><h3>{{ booking.service.name }}</h3></div><span class="sh-status {{ booking.status }}">{{ booking.get_status_display }}</span></div><dl><dt>Provider</dt><dd>{% if booking.provider %}{{ booking.provider.user.username }}{% else %}Not assigned{% endif %}</dd><dt>Appointment</dt><dd>{{ booking.date }} · {{ booking.time }}</dd><dt>Amount</dt><dd>₹{{ booking.amount }}</dd><dt>Payment</dt><dd>{% if booking.is_paid %}Test payment confirmed{% else %}Payment unconfirmed{% endif %}</dd></dl><div class="sh-actions">{% if not booking.is_paid and booking.status == 'pending' %}
+                                    {% if booking.razorpay_order_id %}
+                                    <form method="post" action="{% url 'verify_payment' booking.id %}" class="mb-2">
+                                        {% csrf_token %}
+                                        <button type="submit" class="action-btn rate-btn border-0">Verify Payment</button>
+                                    </form>
+                                    {% endif %}
+                                    <a href="{% url 'payment_page' booking.id %}" class="action-btn rate-btn">Open Checkout</a>
+                                {% elif booking.status == 'completed' and not booking.rating %}
+
+                                    <a
+                                        href="{% url 'rate_booking' booking.id %}"
+                                        class="action-btn rate-btn"
+                                    >
+
+                                        ⭐ Rate
+
+                                    </a>
+
+                                {% elif booking.rating %}
+
+                                    <div class="review-box">
+
+                                        <div class="rating-text">
+
+                                            ⭐ {{ booking.rating }}/5
+
+                                        </div>
+
+                                        {% if booking.review %}
+
+                                            <small class="review-text">
+
+                                                "{{ booking.review }}"
+
+                                            </small>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                {% elif booking.status == 'pending' or booking.status == 'accepted' %}
+
+                                    <form method="post" action="{% url 'cancel_booking' booking.id %}" class="m-0" onsubmit="return confirm('Cancel this booking?')">
+                                        {% csrf_token %}
+                                        <button type="submit" class="action-btn cancel-btn border-0 w-100">
+
+                                        Cancel
+
+                                    </button>
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="empty-text">
+
+                                        No Action
+
+                                    </span>
+
+                                {% endif %}
+
+                            </div></article>{% empty %}<article class="sh-card"><h3>No bookings yet</h3><p>Find a service for your home.</p><a class="sh-button" href="/services/">Browse services</a></article>{% endfor %}</div></div></section>
+{% endblock %}

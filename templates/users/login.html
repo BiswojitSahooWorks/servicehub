@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/auth-pages.css' %}">
+<section class="sh-auth"><div class="sh-auth-layout"><aside class="sh-auth-story"><span class="sh-auth-kicker">SERVICEHUB / YOUR ACCOUNT</span><h2>Care begins<br>at <em>home.</em></h2><p>Discover professional home services and manage your account in one place.</p><a href="/services/">Explore our services →</a></aside><div class="sh-auth-card"><span class="sh-auth-kicker">YOUR ACCOUNT</span><h1>Welcome back.</h1><p class="sh-auth-intro">Sign in to continue to your ServiceHub account.</p><form method="post" >{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<div class="sh-field"><label for="auth-username">Username</label><input id="auth-username" name="username" type="text" required autocomplete="username"></div><div class="sh-field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" required autocomplete="current-password"></div><p class="sh-auth-right"><a href="{% url 'forgot_password' %}">Forgot password?</a></p><button class="sh-auth-submit" type="submit">Sign in →</button></form><p class="sh-auth-bottom">New to ServiceHub? <a href="{% url 'register' %}">Create an account</a></p></div></div></section>
+<script src="{% static 'js/auth-pages.js' %}" defer></script>
+{% endblock %}

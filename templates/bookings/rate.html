@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer-pages.css' %}">
+<section class="sh-account"><div class="sh-wrap"><div class="sh-narrow"><span class="sh-kicker">YOUR EXPERIENCE</span><h1>How was your service?</h1><article class="sh-card"><h2>{{ booking.service.name }}</h2><p>Provider: {{ booking.provider.user.username }}</p><form method="post">{% csrf_token %}<fieldset><legend>Your rating</legend><div class="sh-stars"><label><input type="radio" name="rating" value="1" required> 1 ★</label><label><input type="radio" name="rating" value="2" required> 2 ★</label><label><input type="radio" name="rating" value="3" required> 3 ★</label><label><input type="radio" name="rating" value="4" required> 4 ★</label><label><input type="radio" name="rating" value="5" required> 5 ★</label></div></fieldset><div class="sh-field"><label for="review">Your review</label><textarea id="review" name="review" rows="5"></textarea></div><button class="sh-button" type="submit">Submit review</button></form></article></div></div></section>
+{% endblock %}

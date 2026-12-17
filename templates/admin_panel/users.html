@@ -1,0 +1,1072 @@
+{% extends 'admin_panel/layout.html' %}
+
+{% block admin_content %}
+
+<style>
+
+    body{
+
+        background:
+        linear-gradient(
+            135deg,
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
+        );
+
+        min-height:
+        100vh;
+
+        color:
+        #292824;
+
+    }
+
+    /* ===================================== */
+    /* PAGE WRAPPER */
+    /* ===================================== */
+
+    .admin-wrapper{
+
+        min-height:
+        100vh;
+
+    }
+
+    /* ===================================== */
+    /* GLASS CARD */
+    /* ===================================== */
+
+    .glass-card{
+
+        background:
+        rgba(41,40,36,0.05);
+
+        border:
+        1px solid rgba(41,40,36,0.08);
+
+        backdrop-filter:
+        blur(18px);
+
+        border-radius:
+        28px;
+
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
+
+    }
+
+    /* ===================================== */
+    /* TEXT */
+    /* ===================================== */
+
+    .text-muted{
+
+        color:
+        rgba(41,40,36,0.65) !important;
+
+    }
+
+    h1,h2,h3,h4,h5,h6{
+
+        color:
+        #292824;
+
+    }
+
+    /* ===================================== */
+    /* BUTTONS */
+    /* ===================================== */
+
+    .custom-btn{
+
+        background:
+        rgba(41,40,36,0.06);
+
+        border:
+        1px solid rgba(41,40,36,0.08);
+
+        color:
+        #292824;
+
+        border-radius:
+        50px;
+
+        padding:
+        12px 24px;
+
+        text-decoration:
+        none;
+
+        transition:
+        0.3s ease;
+
+        font-weight:
+        600;
+
+    }
+
+    .custom-btn:hover{
+
+        background:
+        linear-gradient(
+            135deg,
+            #a65f40,
+            #a65f40
+        );
+
+        color:
+        #292824;
+
+        transform:
+        translateY(-2px);
+
+    }
+
+    /* ===================================== */
+    /* SEARCH */
+    /* ===================================== */
+
+    .search-box{
+
+        background:
+        rgba(41,40,36,0.05);
+
+        border:
+        1px solid rgba(41,40,36,0.08);
+
+        color:
+        #292824;
+
+        border-radius:
+        50px;
+
+        overflow:hidden;
+
+    }
+
+    .search-box input{
+
+        background:
+        transparent !important;
+
+        border:none !important;
+
+        color:#292824 !important;
+
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
+
+        padding:
+        12px 16px;
+
+    }
+
+    .search-box input::placeholder{
+
+        color:
+        rgba(41,40,36,0.5);
+
+    }
+
+    .search-box .input-group-text{
+
+        background:
+        transparent;
+
+        border:none;
+
+        color:#292824;
+
+        padding-left:
+        18px;
+
+    }
+
+    .search-btn{
+
+        border:none;
+
+        background:
+        linear-gradient(
+            135deg,
+            #a65f40,
+            #a65f40
+        );
+
+        color:#292824;
+
+        padding:
+        0 24px;
+
+        font-weight:
+        600;
+
+    }
+
+    /* ===================================== */
+    /* STAT CARDS */
+    /* ===================================== */
+
+    .stat-card{
+
+        background:
+        rgba(41,40,36,0.05);
+
+        border:
+        1px solid rgba(41,40,36,0.08);
+
+        border-radius:
+        28px;
+
+        padding:
+        28px;
+
+        height:
+        100%;
+
+        transition:
+        0.3s ease;
+
+    }
+
+    .stat-card:hover{
+
+        transform:
+        translateY(-4px);
+
+    }
+
+    .icon-box{
+
+        width:
+        72px;
+
+        height:
+        72px;
+
+        border-radius:
+        22px;
+
+        display:
+        flex;
+
+        align-items:
+        center;
+
+        justify-content:
+        center;
+
+        font-size:
+        1.8rem;
+
+        color:#292824;
+
+    }
+
+    .bg-blue{
+
+        background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #2563eb
+        );
+
+    }
+
+    .bg-green{
+
+        background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+
+    }
+
+    .bg-red{
+
+        background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #b91c1c
+        );
+
+    }
+
+    .bg-purple{
+
+        background:
+        linear-gradient(
+            135deg,
+            #a855f7,
+            #a65f40
+        );
+
+    }
+
+    /* ===================================== */
+    /* TABLE CARD */
+    /* ===================================== */
+
+    .table-card{
+
+        background:
+        rgba(41,40,36,0.05);
+
+        border:
+        1px solid rgba(41,40,36,0.08);
+
+        border-radius:
+        28px;
+
+        overflow:
+        hidden;
+
+        backdrop-filter:
+        blur(16px);
+
+    }
+
+    /* ===================================== */
+    /* TABLE */
+    /* ===================================== */
+
+    .custom-table{
+
+        color:rgb(253, 253, 253);
+
+        margin-bottom:0;
+
+    }
+
+    /* TABLE HEADER */
+
+.custom-table thead tr{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(124,58,237,0.45),
+        rgba(6,182,212,0.35)
+    );
+
+}
+
+.custom-table thead th{
+
+    background:
+    transparent !important;
+
+    color:
+    #292824 !important;
+
+    border:
+    none !important;
+
+}
+
+    .table-heading{
+
+        color:
+        #292824 !important;
+
+        font-size:
+        0.95rem;
+
+        font-weight:
+        700;
+
+        letter-spacing:
+        0.6px;
+
+        padding:
+        22px 18px !important;
+
+        border:none !important;
+
+        text-transform:
+        uppercase;
+
+    }
+
+    /* TABLE BODY */
+
+    .custom-table td{
+
+        border-color:
+        rgba(41,40,36,0.06);
+
+        padding:
+        20px 18px;
+
+        vertical-align:
+        middle;
+
+        background:
+        transparent;
+
+        color:
+        rgba(41,40,36,0.88);
+
+    }
+
+    .custom-table tbody tr{
+
+        transition:
+        0.3s ease;
+
+    }
+
+    .custom-table tbody tr:hover{
+
+        background:
+        rgba(41,40,36,0.04);
+
+    }
+
+    /* ===================================== */
+    /* BADGES */
+    /* ===================================== */
+
+    .badge{
+
+        padding:
+        10px 18px;
+
+        border-radius:
+        50px;
+
+        font-weight:
+        600;
+
+        font-size:
+        0.82rem;
+
+    }
+
+    /* ===================================== */
+    /* ACTION BUTTONS */
+    /* ===================================== */
+
+    .action-btn{
+
+        border:none;
+
+        border-radius:
+        50px;
+
+        padding:
+        10px 18px;
+
+        color:#292824;
+
+        font-size:
+        0.88rem;
+
+        font-weight:
+        600;
+
+        text-decoration:
+        none;
+
+        transition:
+        0.3s ease;
+
+    }
+
+    .action-btn:hover{
+
+        transform:
+        translateY(-2px);
+
+        color:#292824;
+
+    }
+
+    .block-btn{
+
+        background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #d97706
+        );
+
+    }
+
+    .unblock-btn{
+
+        background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+
+    }
+
+    .delete-btn{
+
+        background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #b91c1c
+        );
+
+    }
+
+    /* ===================================== */
+    /* EMPTY */
+    /* ===================================== */
+
+    .empty-box{
+
+        padding:
+        70px 20px;
+
+    }
+
+    /* ===================================== */
+    /* MOBILE */
+    /* ===================================== */
+
+    @media(max-width:991px){
+
+        .custom-btn{
+
+            width:100%;
+
+            text-align:center;
+
+        }
+
+    }
+
+
+    .table-responsive{
+    background: transparent !important;
+}
+
+.custom-table,
+.custom-table thead,
+.custom-table tbody,
+.custom-table tr,
+.custom-table th,
+.custom-table td{
+    background: transparent !important;
+}
+
+.custom-table thead tr{
+    background: linear-gradient(
+        135deg,
+        rgba(124,58,237,0.25),
+        rgba(6,182,212,0.15)
+    ) !important;
+}
+
+.table-card{
+    overflow: hidden;
+}
+
+</style>
+
+<div class="container-fluid py-4 px-lg-4 px-3 admin-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <!-- LEFT -->
+        <div>
+
+            <h1 class="fw-bold mb-1">
+
+                User Management
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Manage all registered users professionally
+
+            </p>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="d-flex flex-wrap gap-2">
+
+            <!-- BACK -->
+            <a
+                href="/admin-panel/dashboard/"
+                class="custom-btn"
+            >
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Back
+
+            </a>
+
+            <!-- SEARCH -->
+            <form method="GET" class="d-flex">
+
+                <div class="input-group search-box">
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-search"></i>
+
+                    </span>
+
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Search users..."
+                        class="form-control"
+                        value="{{ request.GET.q }}"
+                    >
+
+                    <button class="search-btn">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <!-- TOTAL USERS -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+
+                            Total Users
+
+                        </small>
+
+                        <h2 class="fw-bold mt-2">
+
+                            {{ users|length }}
+
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-blue">
+
+                        <i class="bi bi-people-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIVE -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+
+                            Active Users
+
+                        </small>
+
+                        <h2 class="fw-bold mt-2 text-success">
+
+                            {{ active_users }}
+
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-green">
+
+                        <i class="bi bi-person-check-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BLOCKED -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+
+                            Blocked Users
+
+                        </small>
+
+                        <h2 class="fw-bold mt-2 text-danger">
+
+                            {{ blocked_users }}
+
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-red">
+
+                        <i class="bi bi-person-x-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ADMINS -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted fw-semibold">
+
+                            Admin Users
+
+                        </small>
+
+                        <h2 class="fw-bold mt-2">
+
+                            {{ admin_users }}
+
+                        </h2>
+
+                    </div>
+
+                    <div class="icon-box bg-purple">
+
+                        <i class="bi bi-shield-lock-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="table-card">
+
+        <!-- HEADER -->
+        <div class="p-4 border-bottom border-secondary">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <div>
+
+                    <h4 class="fw-bold mb-1">
+
+                        Users List
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Complete user management panel
+
+                    </small>
+
+                </div>
+
+                <span class="badge bg-dark">
+
+                    {{ users|length }} Users
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table class="custom-table w-100 align-middle text-center">
+
+                <!-- TABLE HEAD -->
+                <thead>
+
+                    <tr>
+
+                        <th class="table-heading">
+
+                            #
+
+                        </th>
+
+                        <th class="table-heading">
+
+                            User
+
+                        </th>
+
+                        <th class="table-heading">
+
+                            Email
+
+                        </th>
+
+                        <th class="table-heading">
+
+                            Role
+
+                        </th>
+
+                        <th class="table-heading">
+
+                            Status
+
+                        </th>
+
+                        <th class="table-heading">
+
+                            Joined
+
+                        </th>
+
+                        <th class="table-heading">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <!-- TABLE BODY -->
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <!-- ID -->
+                        <td class="fw-semibold text-white">
+
+                            {{ forloop.counter }}
+
+                        </td>
+
+                        <!-- USER -->
+                        <td>
+
+                            <div class="fw-semibold text-white">
+
+                                {{ user.username }}
+
+                            </div>
+
+                        </td>
+
+                        <!-- EMAIL -->
+                        <td class="text-light">
+
+                            {{ user.email }}
+
+                        </td>
+
+                        <!-- ROLE -->
+                        <td>
+
+                            {% if user.role == 'admin' %}
+
+                                <span class="badge bg-dark">
+
+                                    Admin
+
+                                </span>
+
+                            {% elif user.role == 'provider' %}
+
+                                <span class="badge bg-primary">
+
+                                    Provider
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+
+                                    Customer
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+
+                            {% if user.is_active %}
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Blocked
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <!-- DATE -->
+                        <td>
+
+                            <small class="text-light">
+
+                                {{ user.date_joined|date:"M d, Y" }}
+
+                            </small>
+
+                        </td>
+
+                        <!-- ACTIONS -->
+<td>
+
+    {% if user.role != 'admin' %}
+
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+
+        <!-- BLOCK -->
+        <a
+            href="{% url 'toggle_user' user.id %}"
+            class="action-btn {% if user.is_active %}block-btn{% else %}unblock-btn{% endif %}"
+        >
+
+            {% if user.is_active %}
+                <i class="bi bi-lock-fill me-1"></i>
+                Block
+            {% else %}
+                <i class="bi bi-unlock-fill me-1"></i>
+                Unblock
+            {% endif %}
+
+        </a>
+
+        <!-- DELETE -->
+        <a
+            href="{% url 'delete_user' user.id %}"
+            class="action-btn delete-btn"
+            onclick="return confirm('Are you sure you want to delete this user?');"
+        >
+
+            <i class="bi bi-trash-fill me-1"></i>
+            Delete
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <span class="badge bg-secondary">
+        Protected
+    </span>
+
+    {% endif %}
+
+</td>
+                    </tr>
+
+                    {% endfor %}
+
+                    <!-- EMPTY -->
+                    {% if not users %}
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="empty-box text-center">
+
+                                <i class="bi bi-people display-1 text-secondary"></i>
+
+                                <h4 class="mt-4 text-white">
+
+                                    No Users Found
+
+                                </h4>
+
+                                <p class="text-light mb-0">
+
+                                    Try changing your search
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- SPACING -->
+    <div class="py-5"></div>
+
+</div>
+
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}
